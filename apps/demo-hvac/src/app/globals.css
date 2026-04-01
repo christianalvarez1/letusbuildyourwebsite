@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f7fb;
-  --foreground: #111827;
-  --primary: #0b1f3a;
-  --secondary: #1e4e8c;
-  --accent: #f97316;
+  --background: #f0f7ff;
+  --foreground: #0c1e35;
+  --primary: #0c2d5e;
+  --primary-light: #1a4b8c;
+  --secondary: #2b7de9;
+  --accent: #ef4444;
+  --accent-light: #f87171;
   --surface: #ffffff;
+  --surface-border: #dbeafe;
+  --muted: #64748b;
 }
 
 @theme inline {
@@ -22,9 +26,50 @@ body {
   font-family: var(--font-body), sans-serif;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   font-family: var(--font-heading), sans-serif;
 }
+
+html { scroll-behavior: smooth; }
+
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(43, 125, 233, 0.1), transparent),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(239, 68, 68, 0.05), transparent);
+}
+
+.card-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px -15px rgba(12, 45, 94, 0.1);
+}
+
+.emergency-pulse {
+  animation: ep 2s ease-in-out infinite;
+}
+@keyframes ep {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3); }
+  50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+}
+
+.gradient-border-hover {
+  position: relative;
+  transition: all 0.3s ease;
+}
+.gradient-border-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gradient-border-hover:hover::after { opacity: 1; }

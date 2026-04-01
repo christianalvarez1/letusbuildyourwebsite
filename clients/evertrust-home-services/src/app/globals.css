@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f7fb;
-  --foreground: #111827;
-  --primary: #0b1f3a;
-  --secondary: #1e4e8c;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #0f2b5b;
+  --primary-light: #1e4e8c;
+  --secondary: #3b82f6;
   --accent: #f97316;
+  --accent-light: #fdba74;
   --surface: #ffffff;
+  --surface-border: #e2e8f0;
+  --muted: #64748b;
 }
 
 @theme inline {
@@ -22,9 +26,70 @@ body {
   font-family: var(--font-body), sans-serif;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   font-family: var(--font-heading), sans-serif;
 }
+
+html { scroll-behavior: smooth; }
+
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(249, 115, 22, 0.05), transparent);
+}
+
+.card-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px -15px rgba(15, 43, 91, 0.12);
+}
+
+.cta-shimmer {
+  background: linear-gradient(90deg, var(--accent) 0%, #fdba74 50%, var(--accent) 100%);
+  background-size: 200% auto;
+  animation: cta-shimmer 3s linear infinite;
+}
+@keyframes cta-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gradient-border-hover {
+  position: relative;
+  transition: all 0.3s ease;
+}
+.gradient-border-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gradient-border-hover:hover::after { opacity: 1; }
+
+.testimonial-card {
+  position: relative;
+  overflow: hidden;
+}
+.testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  font-size: 6rem;
+  font-family: Georgia, serif;
+  color: rgba(59, 130, 246, 0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.star-gold { color: #f59e0b; }

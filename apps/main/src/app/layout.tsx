@@ -13,15 +13,16 @@ const bodyFont = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Let Us Build Your Website | Home Service Websites That Convert",
+  title: "Let Us Build Your Website | Stunning Sites for Home Service Businesses",
   description:
-    "We design high-converting, mobile-first websites for home service businesses that need more calls, leads, and booked jobs.",
+    "We design and launch conversion-focused websites for contractors, HVAC companies, roofers, cleaners, and local service teams that need more calls and reliable growth.",
   keywords: [
     "home service website design",
-    "contractor web design",
-    "hvac website",
-    "roofing website",
+    "contractor website builder",
+    "HVAC website",
     "cleaning service website",
+    "roofing website",
+    "lead generation website",
   ],
 };
 
